@@ -12,7 +12,7 @@ publish = false
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 sha2 = "0.11"
-chrono = { version = "0.4", default-features = false, features = ["std"] }
+time = { version = "0.3.55", default-features = false, features = ["parsing"] }
 crowsi-provider-read-http = { git = "https://github.com/crowsi-net/crowsi-transport-foundation", rev = "8daf36688e1618f294274c61ebfe607f77639534" }
 zeroize = "1"
 
