@@ -25,11 +25,13 @@ pub fn valid_name(value: &str) -> bool {
             .all(|b| b.is_ascii_alphanumeric() || b"_-".contains(&b))
 }
 pub fn utc_seconds(value: &str) -> Result<i64, &'static str> {
-    let date = chrono::DateTime::parse_from_rfc3339(value).map_err(|_| "invalid_utc_date")?;
-    if date.offset().local_minus_utc() != 0 {
+    use time::{OffsetDateTime, UtcOffset, format_description::well_known::Rfc3339};
+
+    let date = OffsetDateTime::parse(value, &Rfc3339).map_err(|_| "invalid_utc_date")?;
+    if date.offset() != UtcOffset::UTC {
         return Err("non_utc_date");
     }
-    Ok(date.timestamp())
+    Ok(date.unix_timestamp())
 }
 pub fn digest(value: &serde_json::Value) -> String {
     use sha2::{Digest, Sha256};
